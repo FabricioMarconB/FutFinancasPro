@@ -18,8 +18,8 @@ public class Atleta {
     }
 
     public void setId(int id) {
-        if (id < 0) {
-            throw new IllegalArgumentException("id não pode ser < 0");
+        if (id <= 0) {
+            throw new IllegalArgumentException("id deve ser maior que zero");
         }
         this.id = id;
     }
@@ -29,6 +29,9 @@ public class Atleta {
     }
 
     public void setNome(String nome) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("nome não pode ser vazio");
+        }
         this.nome = nome;
     }
 
@@ -38,7 +41,7 @@ public class Atleta {
 
     public void setCpf(String cpf) {
         if (cpf == null || !cpf.matches("^\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}$")) {
-            throw new IllegalArgumentException("CPF inválido! Formato esperado: 000.000.000-00");
+            throw new IllegalArgumentException("CPF inválido. Formato esperado: 000.000.000-00");
         }
         this.cpf = cpf;
     }
@@ -48,6 +51,9 @@ public class Atleta {
     }
 
     public void setDataNascimento(String dataNascimento) {
+        if (dataNascimento == null || !dataNascimento.matches("^\\d{4}-\\d{2}-\\d{2}$")) {
+            throw new IllegalArgumentException("data de nascimento inválida");
+        }
         this.dataNascimento = dataNascimento;
     }
 
@@ -56,6 +62,9 @@ public class Atleta {
     }
 
     public void setPosicao(String posicao) {
+        if (posicao == null || posicao.isBlank()) {
+            throw new IllegalArgumentException("posição não pode ser vazia");
+        }
         this.posicao = posicao;
     }
 
@@ -64,8 +73,8 @@ public class Atleta {
     }
 
     public void setNumeroCamisa(int numeroCamisa) {
-        if (numeroCamisa <= 0) {
-            throw new IllegalArgumentException("número da camisa deve ser positivo");
+        if (numeroCamisa < 1 || numeroCamisa > 99) {
+            throw new IllegalArgumentException("número da camisa deve estar entre 1 e 99");
         }
         this.numeroCamisa = numeroCamisa;
     }

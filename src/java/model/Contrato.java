@@ -20,8 +20,8 @@ public class Contrato {
     }
 
     public void setId(int id) {
-        if (id < 0) {
-            throw new IllegalArgumentException("id não pode ser < 0");
+        if (id <= 0) {
+            throw new IllegalArgumentException("id deve ser maior que zero");
         }
         this.id = id;
     }
@@ -31,6 +31,9 @@ public class Contrato {
     }
 
     public void setClubeId(int clubeId) {
+        if (clubeId <= 0) {
+            throw new IllegalArgumentException("clubeId deve ser maior que zero");
+        }
         this.clubeId = clubeId;
     }
 
@@ -39,6 +42,9 @@ public class Contrato {
     }
 
     public void setAtletaId(int atletaId) {
+        if (atletaId <= 0) {
+            throw new IllegalArgumentException("atletaId deve ser maior que zero");
+        }
         this.atletaId = atletaId;
     }
 
@@ -47,6 +53,9 @@ public class Contrato {
     }
 
     public void setSalario(double salario) {
+        if (salario <= 0) {
+            throw new IllegalArgumentException("salário mensal deve ser maior que zero");
+        }
         this.salario = salario;
     }
 
@@ -55,6 +64,9 @@ public class Contrato {
     }
 
     public void setMultaRescisoria(double multaRescisoria) {
+        if (multaRescisoria < 0) {
+            throw new IllegalArgumentException("multa rescisória não pode ser negativa");
+        }
         this.multaRescisoria = multaRescisoria;
     }
 
@@ -63,6 +75,12 @@ public class Contrato {
     }
 
     public void setDataInicio(String dataInicio) {
+        if (dataInicio == null || !dataInicio.matches("^\\d{4}-\\d{2}-\\d{2}$")) {
+            throw new IllegalArgumentException("data de início inválida");
+        }
+        if (this.dataFim != null && dataInicio.compareTo(this.dataFim) > 0) {
+            throw new IllegalArgumentException("data de início não pode ser < data de fim");
+        }
         this.dataInicio = dataInicio;
     }
 
@@ -71,6 +89,12 @@ public class Contrato {
     }
 
     public void setDataFim(String dataFim) {
+        if (dataFim == null || !dataFim.matches("^\\d{4}-\\d{2}-\\d{2}$")) {
+            throw new IllegalArgumentException("data de fim inválida");
+        }
+        if (this.dataInicio != null && dataFim.compareTo(this.dataInicio) < 0) {
+            throw new IllegalArgumentException("data de fim não pode ser >  data de início");
+        }
         this.dataFim = dataFim;
     }
 
@@ -79,6 +103,9 @@ public class Contrato {
     }
 
     public void setStatus(String status) {
+        if (status == null || !status.matches("^(ATIVO|ENCERRADO|RESCINDIDO|SUSPENSO)$")) {
+            throw new IllegalArgumentException("status contratual inválido! Use: ATIVO, ENCERRADO, RESCINDIDO ou SUSPENSO");
+        }
         this.status = status;
     }
 }

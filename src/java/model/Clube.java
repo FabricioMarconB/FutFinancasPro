@@ -18,8 +18,8 @@ public class Clube {
     }
 
     public void setId(int id) {
-        if (id < 0) {
-            throw new IllegalArgumentException("id não pode ser < 0");
+        if (id <= 0) {
+            throw new IllegalArgumentException("id deve ser maior que zero");
         }
         this.id = id;
     }
@@ -41,7 +41,7 @@ public class Clube {
 
     public void setSigla(String sigla) {
         if (sigla == null || !sigla.matches("^[A-Z]{3}$")) {
-            throw new IllegalArgumentException("sigla deve conter exatamente 3 letras maiúsculas (Ex: SEP, FLA, COR)");
+            throw new IllegalArgumentException("sigla deve conter exatamente 3 letras (Ex: SEP, FLA, AFE)");
         }
         this.sigla = sigla;
     }
@@ -52,7 +52,7 @@ public class Clube {
 
     public void setCnpj(String cnpj) {
         if (cnpj == null || !cnpj.matches("^\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}$")) {
-            throw new IllegalArgumentException("cnpj inválido! Formato esperado: 00.000.000/0000-00");
+            throw new IllegalArgumentException("CNPJ inválido! Formato esperado: 00.000.000/0000-00");
         }
         this.cnpj = cnpj;
     }
@@ -62,6 +62,9 @@ public class Clube {
     }
 
     public void setEstadio(String estadio) {
+        if (estadio == null || estadio.isBlank()) {
+            throw new IllegalArgumentException("estádio não pode ser vazio");
+        }
         this.estadio = estadio;
     }
 

@@ -5,12 +5,12 @@ import java.io.UnsupportedEncodingException;
 import java.security.NoSuchAlgorithmException;
 
 public class Usuario {
-    
+
     private int id;
     private String nome;
     private String senha;
     private int tipoUsuarioId;
-    
+
     private String nascimento;
     private String logradouro;
     private String numero;
@@ -29,8 +29,8 @@ public class Usuario {
     }
 
     private void setId(int id) {
-        if( id < 0 ) {
-            throw new IllegalArgumentException("id não pode ser < 0");
+        if (id <= 0) {
+            throw new IllegalArgumentException("id deve ser maior que zero");
         }
         this.id = id;
     }
@@ -40,6 +40,9 @@ public class Usuario {
     }
 
     public void setNome(String nome) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("nome não pode ser vazio");
+        }
         this.nome = nome;
     }
 
@@ -48,20 +51,16 @@ public class Usuario {
     }
 
     public void setSenha(String senha) throws NoSuchAlgorithmException, UnsupportedEncodingException {
-        
-        if( senha == null ) {
-            throw new IllegalArgumentException("senha não pode ser null");
+        if (senha == null || senha.isBlank()) {
+            throw new IllegalArgumentException("senha não pode ser vazia");
         }
-        
-        String aux = Integer.toString( getId() ) + senha;
-        String hash = Hash.stringToHash( aux, "SHA-512" );
-        this.senha = hash;
+        String aux = Integer.toString(getId()) + senha;
+        this.senha = Hash.stringToHash(aux, "SHA-512");
     }
-    
+
     public void setSenhaHash(String senha) {
-        
-        if( senha == null ) {
-            throw new IllegalArgumentException("senha não pode ser null");
+        if (senha == null || senha.isBlank()) {
+            throw new IllegalArgumentException("senha não pode ser vazia");
         }
         this.senha = senha;
     }
@@ -71,8 +70,8 @@ public class Usuario {
     }
 
     public void setTipoUsuarioId(int tipoUsuarioId) {
-        if( tipoUsuarioId < 0 ) {
-            throw new IllegalArgumentException("tipoUsuarioId não pode ser < 0");
+        if (tipoUsuarioId <= 0) {
+            throw new IllegalArgumentException("tipoUsuarioId deve ser maior que zero");
         }
         this.tipoUsuarioId = tipoUsuarioId;
     }
@@ -82,6 +81,9 @@ public class Usuario {
     }
 
     public void setNascimento(String nascimento) {
+        if (nascimento != null && !nascimento.matches("^\\d{4}-\\d{2}-\\d{2}$")) {
+            throw new IllegalArgumentException("data de nascimento inválida");
+        }
         this.nascimento = nascimento;
     }
 
@@ -130,6 +132,9 @@ public class Usuario {
     }
 
     public void setUf(String uf) {
+        if (uf != null && !uf.matches("^[A-Z]{2}$")) {
+            throw new IllegalArgumentException("UF inválida! Informe exatamente 2 letras (Ex: SP)");
+        }
         this.uf = uf;
     }
 
@@ -138,12 +143,14 @@ public class Usuario {
     }
 
     public void setCep(String cep) {
+        if (cep != null && !cep.matches("^\\d{5}-\\d{3}$")) {
+            throw new IllegalArgumentException("CEP inválido! Formato esperado: 00000-000");
+        }
         this.cep = cep;
     }
-    
+
     @Override
     public String toString() {
         return "(" + getId() + ", " + getNome() + ", " + getSenha() + ")";
     }
-    
 }

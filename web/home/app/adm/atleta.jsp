@@ -2,6 +2,12 @@
 <%@page import="java.util.ArrayList" %>
 <%@page import="model.Atleta" %>
 <%@page import="model.AtletaDAO" %>
+<%!
+    private String esc(String s) {
+        if (s == null) return "-";
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+    }
+%>
 <!DOCTYPE html>
 <html>
     <head>
@@ -33,14 +39,14 @@
             <% for( Atleta at : lista ) { %>
                 <tr>
                     <td><%= at.getId() %></td>
-                    <td><%= at.getNome() %></td>
-                    <td><%= at.getCpf() %></td>
-                    <td><%= at.getDataNascimento() != null ? at.getDataNascimento() : "-" %></td>
-                    <td><%= at.getPosicao() %></td>
+                    <td><%= esc(at.getNome()) %></td>
+                    <td><%= esc(at.getCpf()) %></td>
+                    <td><%= esc(at.getDataNascimento()) %></td>
+                    <td><%= esc(at.getPosicao()) %></td>
                     <td><%= at.getNumeroCamisa() %></td>
                     
                     <td><a href="<%= request.getContextPath() %>/home/app/adm/atleta_form.jsp?id=<%= at.getId() %>">Alterar</a></td>
-                    <td><a href="<%= request.getContextPath() %>/home?task=atleta&action=delete&id=<%= at.getId() %>" onclick="return confirm('Deseja realmente excluir Atleta <%= at.getId() %> -- <%= at.getNome() %>')">Excluir</a></td>
+                    <td><a href="<%= request.getContextPath() %>/home?task=atleta&action=delete&id=<%= at.getId() %>" onclick="return confirm('Deseja realmente excluir Atleta <%= at.getId() %> -- <%= esc(at.getNome()).replace("'", "\\'") %>')">Excluir</a></td>
                 </tr>
             <% } %>
         </table>

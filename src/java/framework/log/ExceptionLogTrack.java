@@ -83,7 +83,7 @@ public class ExceptionLogTrack {
         Element log = doc.createElement("exception");
         log.setAttribute( "date", new Date().toString() );
         log.setAttribute( "class", ex.getClass().toString() );
-        log.setAttribute( "message", ex.getMessage() );
+        log.setAttribute( "message", ex.getMessage() != null ? ex.getMessage() : ex.toString() );
         root.appendChild(log);
         saveFile();
     }

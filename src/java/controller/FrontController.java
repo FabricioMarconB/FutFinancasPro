@@ -14,47 +14,98 @@ public class FrontController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        req.setCharacterEncoding("UTF-8");
         String task = req.getParameter("task");
         try {
             switch (task) {
                 case "login": doDefault(req, resp); break;
                 case "logout": doGetLogout(req, resp); break;
-                case "tipousuario": doGetTipoUsuario(req, resp); break;
-                case "usuario": doGetUsuario(req, resp); break;
-                case "clube": doGetClube(req, resp); break;
-                case "atleta": doGetAtleta(req, resp); break;
-                case "contrato": doGetContrato(req, resp); break;
-                case "lancamento": doGetLancamento(req, resp); break;
+                case "tipousuario":
+                    if (autorizarModulo(req, resp, "ADM")) doGetTipoUsuario(req, resp);
+                    break;
+                case "usuario":
+                    if (autorizarModulo(req, resp, "ADM")) doGetUsuario(req, resp);
+                    break;
+                case "clube":
+                    if (autorizarModulo(req, resp, "ADM")) doGetClube(req, resp);
+                    break;
+                case "atleta":
+                    if (autorizarModulo(req, resp, "ADM")) doGetAtleta(req, resp);
+                    break;
+                case "contrato":
+                    if (autorizarModulo(req, resp, "ELENCO")) doGetContrato(req, resp);
+                    break;
+                case "lancamento":
+                    if (autorizarModulo(req, resp, "FINANCEIRO")) doGetLancamento(req, resp);
+                    break;
                 case null:
                 default:
                     doDefault(req, resp);
             }
         } catch (Exception ex) {
             ExceptionLogTrack.getInstance().addLog(ex);
+            req.setAttribute("erro_registrado", Boolean.TRUE);
             throw new ServletException(ex);
         }
     }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        req.setCharacterEncoding("UTF-8");
         String task = req.getParameter("task");
         try {
             switch (task) {
                 case "login": doPostLogin(req, resp); break;
-                case "tipousuario": doPostTipoUsuario(req, resp); break;
-                case "usuario": doPostUsuario(req, resp); break;
-                case "clube": doPostClube(req, resp); break;
-                case "atleta": doPostAtleta(req, resp); break;
-                case "contrato": doPostContrato(req, resp); break;
-                case "lancamento": doPostLancamento(req, resp); break;
+                case "tipousuario":
+                    if (autorizarModulo(req, resp, "ADM")) doPostTipoUsuario(req, resp);
+                    break;
+                case "usuario":
+                    if (autorizarModulo(req, resp, "ADM")) doPostUsuario(req, resp);
+                    break;
+                case "clube":
+                    if (autorizarModulo(req, resp, "ADM")) doPostClube(req, resp);
+                    break;
+                case "atleta":
+                    if (autorizarModulo(req, resp, "ADM")) doPostAtleta(req, resp);
+                    break;
+                case "contrato":
+                    if (autorizarModulo(req, resp, "ELENCO")) doPostContrato(req, resp);
+                    break;
+                case "lancamento":
+                    if (autorizarModulo(req, resp, "FINANCEIRO")) doPostLancamento(req, resp);
+                    break;
                 case null:
                 default:
                     doDefault(req, resp);
             }
         } catch (Exception ex) {
             ExceptionLogTrack.getInstance().addLog(ex);
+            req.setAttribute("erro_registrado", Boolean.TRUE);
             throw new ServletException(ex);
         }
+    }
+
+    private boolean autorizarModulo(HttpServletRequest req, HttpServletResponse resp, String modulo) throws ServletException, IOException {
+        HttpSession sessao = req.getSession(false);
+        if ((sessao == null) || (sessao.getAttribute("usuario_sessao") == null) || (sessao.getAttribute("tipo_usuario_sessao") == null)) {
+            req.setAttribute("msg", "faça o login!");
+            req.getRequestDispatcher("/home/login.jsp").forward(req, resp);
+            return false;
+        }
+
+        TipoUsuario tp = (TipoUsuario) sessao.getAttribute("tipo_usuario_sessao");
+        boolean permitido = switch (modulo) {
+            case "ADM" -> "S".equals(tp.getModuloAdministrativo());
+            case "ELENCO" -> "S".equals(tp.getModuloElenco());
+            case "FINANCEIRO" -> "S".equals(tp.getModuloFinanceiro());
+            default -> false;
+        };
+
+        if (!permitido) {
+            resp.sendError(403);
+            return false;
+        }
+        return true;
     }
 
     private void doDefault(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -86,6 +137,11 @@ public class FrontController extends HttpServlet {
         String action = req.getParameter("action");
         if ((action != null) && (action.equals("delete"))) {
             int id = Integer.parseInt(req.getParameter("id"));
+            HttpSession sessao = req.getSession(false);
+            Usuario logado = (sessao != null) ? (Usuario) sessao.getAttribute("usuario_sessao") : null;
+            if ((logado != null) && (logado.getId() == id)) {
+                throw new IllegalArgumentException("Não é permitido excluir o próprio usuário autenticado na sessão.");
+            }
             Usuario us = new Usuario(id);
             UsuarioDAO dao = new UsuarioDAO();
             dao.delete(us);
@@ -190,8 +246,8 @@ public class FrontController extends HttpServlet {
         usTp.setModuloFinanceiro(moduloFinanceiro);
 
         TipoUsuarioDAO dao = new TipoUsuarioDAO();
-        if (action.equals("new")) dao.insert(usTp);
-        if (action.equals("update")) dao.update(usTp);
+        if ("new".equals(action)) dao.insert(usTp);
+        if ("update".equals(action)) dao.update(usTp);
 
         req.getRequestDispatcher("/home/app/adm/tipousuario.jsp").forward(req, resp);
     }
@@ -206,7 +262,7 @@ public class FrontController extends HttpServlet {
         Usuario us = new Usuario(id);
         us.setNome(nome);
 
-        if (senha.length() > 20) {
+        if ((senha != null) && senha.matches("^[0-9a-fA-F]{120,128}$")) {
             us.setSenhaHash(senha);
         } else {
             us.setSenha(senha);
@@ -233,10 +289,18 @@ public class FrontController extends HttpServlet {
         if (estado == null || estado.isBlank()) estado = null;
 
         String uf = req.getParameter("uf");
-        if (uf == null || uf.isBlank()) uf = null;
+        if (uf == null || uf.isBlank()) {
+            uf = null;
+        } else {
+            uf = uf.trim().toUpperCase();
+        }
 
         String cep = req.getParameter("cep");
-        if (cep == null || cep.isBlank()) cep = null;
+        if (cep == null || cep.isBlank()) {
+            cep = null;
+        } else {
+            cep = cep.trim();
+        }
 
         us.setNascimento(nascimento);
         us.setLogradouro(logradouro);
@@ -248,8 +312,8 @@ public class FrontController extends HttpServlet {
         us.setCep(cep);
 
         UsuarioDAO dao = new UsuarioDAO();
-        if (action.equals("new")) dao.insert(us);
-        if (action.equals("update")) dao.update(us);
+        if ("new".equals(action)) dao.insert(us);
+        if ("update".equals(action)) dao.update(us);
 
         req.getRequestDispatcher("/home/app/adm/usuario.jsp").forward(req, resp);
     }
@@ -260,14 +324,15 @@ public class FrontController extends HttpServlet {
 
         Clube cl = new Clube(id);
         cl.setNome(req.getParameter("nome"));
-        cl.setSigla(req.getParameter("sigla").toUpperCase());
+        String sigla = req.getParameter("sigla");
+        cl.setSigla(sigla != null ? sigla.trim().toUpperCase() : null);
         cl.setCnpj(req.getParameter("cnpj"));
         cl.setEstadio(req.getParameter("estadio"));
         cl.setOrcamento(Double.parseDouble(req.getParameter("orcamento")));
 
         ClubeDAO dao = new ClubeDAO();
-        if (action.equals("new")) dao.insert(cl);
-        if (action.equals("update")) dao.update(cl);
+        if ("new".equals(action)) dao.insert(cl);
+        if ("update".equals(action)) dao.update(cl);
 
         req.getRequestDispatcher("/home/app/adm/clube.jsp").forward(req, resp);
     }
@@ -284,8 +349,8 @@ public class FrontController extends HttpServlet {
         at.setNumeroCamisa(Integer.parseInt(req.getParameter("numero_camisa")));
 
         AtletaDAO dao = new AtletaDAO();
-        if (action.equals("new")) dao.insert(at);
-        if (action.equals("update")) dao.update(at);
+        if ("new".equals(action)) dao.insert(at);
+        if ("update".equals(action)) dao.update(at);
 
         req.getRequestDispatcher("/home/app/adm/atleta.jsp").forward(req, resp);
     }
@@ -301,11 +366,12 @@ public class FrontController extends HttpServlet {
         ct.setMultaRescisoria(Double.parseDouble(req.getParameter("multa_rescisoria")));
         ct.setDataInicio(req.getParameter("data_inicio"));
         ct.setDataFim(req.getParameter("data_fim"));
-        ct.setStatus(req.getParameter("status"));
+        String status = req.getParameter("status");
+        ct.setStatus(status != null ? status.trim().toUpperCase() : null);
 
         ContratoDAO dao = new ContratoDAO();
-        if (action.equals("new")) dao.insert(ct);
-        if (action.equals("update")) dao.update(ct);
+        if ("new".equals(action)) dao.insert(ct);
+        if ("update".equals(action)) dao.update(ct);
 
         req.getRequestDispatcher("/home/app/elenco/contrato.jsp").forward(req, resp);
     }
@@ -317,14 +383,15 @@ public class FrontController extends HttpServlet {
         LancamentoFinanceiro lf = new LancamentoFinanceiro(id);
         lf.setClubeId(Integer.parseInt(req.getParameter("clube_id")));
         lf.setDescricao(req.getParameter("descricao"));
-        lf.setTipo(req.getParameter("tipo"));
+        String tipo = req.getParameter("tipo");
+        lf.setTipo(tipo != null ? tipo.trim().toUpperCase() : null);
         lf.setCategoria(req.getParameter("categoria"));
         lf.setValor(Double.parseDouble(req.getParameter("valor")));
         lf.setDataCompetencia(req.getParameter("data_competencia"));
 
         LancamentoFinanceiroDAO dao = new LancamentoFinanceiroDAO();
-        if (action.equals("new")) dao.insert(lf);
-        if (action.equals("update")) dao.update(lf);
+        if ("new".equals(action)) dao.insert(lf);
+        if ("update".equals(action)) dao.update(lf);
 
         req.getRequestDispatcher("/home/app/financeiro/lancamento.jsp").forward(req, resp);
     }

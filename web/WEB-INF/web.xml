@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app version="6.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
+    <request-character-encoding>UTF-8</request-character-encoding>
+    <response-character-encoding>UTF-8</response-character-encoding>
+
     <filter>
         <filter-name>FiltroApp</filter-name>
         <filter-class>controller.FiltroApp</filter-class>
@@ -8,6 +11,7 @@
         <filter-name>FiltroApp</filter-name>
         <url-pattern>/home/app/*</url-pattern>
     </filter-mapping>
+
     <filter>
         <filter-name>FiltroAdm</filter-name>
         <filter-class>controller.FiltroAdm</filter-class>
@@ -15,11 +19,31 @@
     <filter-mapping>
         <filter-name>FiltroAdm</filter-name>
         <url-pattern>/home/app/adm/*</url-pattern>
-    </filter-mapping>    
+    </filter-mapping>
+
+    <filter>
+        <filter-name>FiltroElenco</filter-name>
+        <filter-class>controller.FiltroElenco</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>FiltroElenco</filter-name>
+        <url-pattern>/home/app/elenco/*</url-pattern>
+    </filter-mapping>
+
+    <filter>
+        <filter-name>FiltroFinanceiro</filter-name>
+        <filter-class>controller.FiltroFinanceiro</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>FiltroFinanceiro</filter-name>
+        <url-pattern>/home/app/financeiro/*</url-pattern>
+    </filter-mapping>
+
     <listener>
         <description>ServletContextListener</description>
         <listener-class>controller.OuvinteContexto</listener-class>
     </listener>
+
     <servlet>
         <servlet-name>FrontController</servlet-name>
         <servlet-class>controller.FrontController</servlet-class>
@@ -27,12 +51,22 @@
     <servlet-mapping>
         <servlet-name>FrontController</servlet-name>
         <url-pattern>/home</url-pattern>
-    </servlet-mapping><error-page>
+    </servlet-mapping>
+
+    <error-page>
         <exception-type>java.lang.Exception</exception-type>
         <location>/home/erro.jsp</location>
     </error-page>
     <error-page>
+        <error-code>403</error-code>
+        <location>/home/erro.jsp</location>
+    </error-page>
+    <error-page>
         <error-code>404</error-code>
+        <location>/home/erro.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
         <location>/home/erro.jsp</location>
     </error-page>
 </web-app>

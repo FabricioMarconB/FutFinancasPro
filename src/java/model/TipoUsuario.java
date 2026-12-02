@@ -1,7 +1,7 @@
 package model;
 
 public class TipoUsuario {
-    
+
     private int id;
     private String moduloAdministrativo;
     private String moduloElenco;
@@ -16,8 +16,8 @@ public class TipoUsuario {
     }
 
     public void setId(int id) {
-        if( id < 0 ) {
-            throw new IllegalArgumentException("id não pode ser < 0");
+        if (id <= 0) {
+            throw new IllegalArgumentException("id deve ser maior que zero");
         }
         this.id = id;
     }
@@ -27,8 +27,8 @@ public class TipoUsuario {
     }
 
     public void setModuloAdministrativo(String moduloAdministrativo) {
-        if( moduloAdministrativo == null ) {
-            throw new IllegalArgumentException("moduloAdministrativo não pode ser null");
+        if (moduloAdministrativo == null || !moduloAdministrativo.matches("^[SN]$")) {
+            throw new IllegalArgumentException("moduloAdministrativo deve ser 'S' ou 'N'");
         }
         this.moduloAdministrativo = moduloAdministrativo;
     }
@@ -38,8 +38,8 @@ public class TipoUsuario {
     }
 
     public void setModuloElenco(String moduloElenco) {
-        if( moduloElenco == null ) {
-            throw new IllegalArgumentException("moduloElenco não pode ser null");
+        if (moduloElenco == null || !moduloElenco.matches("^[SN]$")) {
+            throw new IllegalArgumentException("moduloElenco deve ser 'S' ou 'N'");
         }
         this.moduloElenco = moduloElenco;
     }
@@ -49,15 +49,14 @@ public class TipoUsuario {
     }
 
     public void setModuloFinanceiro(String moduloFinanceiro) {
-        if( moduloFinanceiro == null ) {
-            throw new IllegalArgumentException("moduloFinanceiro não pode ser null");
+        if (moduloFinanceiro == null || !moduloFinanceiro.matches("^[SN]$")) {
+            throw new IllegalArgumentException("moduloFinanceiro deve ser 'S' ou 'N'");
         }
         this.moduloFinanceiro = moduloFinanceiro;
     }
-    
+
     @Override
     public String toString() {
         return "(" + getId() + ", " + getModuloAdministrativo() + ", " + getModuloElenco() + ", " + getModuloFinanceiro() + ")";
     }
-
 }

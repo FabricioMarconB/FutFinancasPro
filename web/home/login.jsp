@@ -29,7 +29,7 @@
         <form action="<%= request.getContextPath() %>/home?task=login" method="post">
             
             <label for="id">Id:</label>
-            <input type="text" pattern="[0-9]*" id="id" name="id" value="<%= id %>" required> <br/>
+            <input type="text" pattern="^[1-9][0-9]*$" title="Informe um número inteiro positivo" id="id" name="id" value="<%= id %>" required> <br/>
             
             <label for="senha">Senha:</label>
             <input type="password" id="senha" name="senha" value="" required><br/>

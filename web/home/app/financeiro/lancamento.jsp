@@ -2,6 +2,12 @@
 <%@page import="java.util.ArrayList" %>
 <%@page import="model.LancamentoFinanceiro" %>
 <%@page import="model.LancamentoFinanceiroDAO" %>
+<%!
+    private String esc(String s) {
+        if (s == null) return "-";
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+    }
+%>
 <!DOCTYPE html>
 <html>
     <head>
@@ -35,14 +41,14 @@
                 <tr>
                     <td><%= lf.getId() %></td>
                     <td><%= lf.getClubeId() %></td>
-                    <td><%= lf.getDescricao() %></td>
-                    <td><%= lf.getTipo() %></td>
-                    <td><%= lf.getCategoria() %></td>
-                    <td><%= String.format("%.2f", lf.getValor()) %></td>
-                    <td><%= lf.getDataCompetencia() %></td>
+                    <td><%= esc(lf.getDescricao()) %></td>
+                    <td><%= esc(lf.getTipo()) %></td>
+                    <td><%= esc(lf.getCategoria()) %></td>
+                    <td><%= String.format("%,.2f", lf.getValor()) %></td>
+                    <td><%= esc(lf.getDataCompetencia()) %></td>
                     
                     <td><a href="<%= request.getContextPath() %>/home/app/financeiro/lancamento_form.jsp?id=<%= lf.getId() %>">Alterar</a></td>
-                    <td><a href="<%= request.getContextPath() %>/home?task=lancamento&action=delete&id=<%= lf.getId() %>" onclick="return confirm('Deseja realmente excluir Lançamento <%= lf.getId() %> -- <%= lf.getDescricao() %>')">Excluir</a></td>
+                    <td><a href="<%= request.getContextPath() %>/home?task=lancamento&action=delete&id=<%= lf.getId() %>" onclick="return confirm('Deseja realmente excluir Lançamento <%= lf.getId() %> -- <%= esc(lf.getDescricao()).replace("'", "\\'") %>')">Excluir</a></td>
                 </tr>
             <% } %>
         </table>

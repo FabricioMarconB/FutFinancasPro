@@ -27,13 +27,13 @@
         <form action="<%= request.getContextPath() %>/home?task=tipousuario&action=<%= action %>" method="post">
             
             <label for="id">Id:</label>
-            <input type="text" pattern="[0-9]*" id="id" name="id" value="<%= tpUs != null ? tpUs.getId() : "" %>" required <%= tpUs != null ? "readonly" : "" %>> <br/>
+            <input type="text" pattern="^[1-9][0-9]*$" title="Informe um número inteiro positivo" id="id" name="id" value="<%= tpUs != null ? tpUs.getId() : "" %>" required <%= tpUs != null ? "readonly" : "" %>> <br/>
             
             <input type="checkbox" id="modulo_administrativo" name="modulo_administrativo" value="S" <%= ( (tpUs != null) && ( tpUs.getModuloAdministrativo().equals("S") ) ) ? "checked" : "" %> >
             <label for="modulo_administrativo">Módulo Administrativo</label> <br> <br>
             
             <input type="checkbox" id="modulo_elenco" name="modulo_elenco" value="S" <%= ( (tpUs != null) && ( tpUs.getModuloElenco().equals("S") ) ) ? "checked" : "" %> >
-            <label for="modulo_elenco">Módulo Elenco (Contratos)</label> <br> <br>
+            <label for="modulo_elenco">Módulo Elenco</label> <br> <br>
             
             <input type="checkbox" id="modulo_financeiro" name="modulo_financeiro" value="S" <%= ( (tpUs != null) && ( tpUs.getModuloFinanceiro().equals("S") ) ) ? "checked" : "" %> >
             <label for="modulo_financeiro">Módulo Financeiro</label> <br> <br>

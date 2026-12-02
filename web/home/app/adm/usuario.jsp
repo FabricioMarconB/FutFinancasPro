@@ -2,6 +2,12 @@
 <%@page import="java.util.ArrayList" %>
 <%@page import="model.Usuario" %>
 <%@page import="model.UsuarioDAO" %>
+<%!
+    private String esc(String s) {
+        if (s == null) return "-";
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+    }
+%>
 <!DOCTYPE html>
 <html>
     <head>
@@ -24,7 +30,6 @@
                 <th>Id</th>
                 <th>Nome</th>
                 <th>Tipo Usuário Id</th>
-                
                 <th>Nascimento</th>
                 <th>Logradouro</th>
                 <th>Número</th>
@@ -42,21 +47,21 @@
                 <tr>
                     
                     <td><%= us.getId() %></td>
-                    <td><%= us.getNome() %></td>
+                    <td><%= esc(us.getNome()) %></td>
                     <td><%= us.getTipoUsuarioId() %></td>
                     
-                    <td><%= us.getNascimento() != null ? us.getNascimento() : "-" %></td>
-                    <td><%= us.getLogradouro() != null ? us.getLogradouro() : "-" %></td>
-                    <td><%= us.getNumero() != null ? us.getNumero() : "-" %></td>
-                    <td><%= us.getBairro() != null ? us.getBairro() : "-"  %></td>
-                    <td><%= us.getCidade() != null ? us.getCidade() : "-" %></td>
-                    <td><%= us.getEstado() != null ? us.getEstado() : "-" %></td>
-                    <td><%= us.getUf() != null ? us.getUf() : "-" %></td>
-                    <td><%= us.getCep() != null ? us.getCep() : "-" %></td>
+                    <td><%= esc(us.getNascimento()) %></td>
+                    <td><%= esc(us.getLogradouro()) %></td>
+                    <td><%= esc(us.getNumero()) %></td>
+                    <td><%= esc(us.getBairro()) %></td>
+                    <td><%= esc(us.getCidade()) %></td>
+                    <td><%= esc(us.getEstado()) %></td>
+                    <td><%= esc(us.getUf()) %></td>
+                    <td><%= esc(us.getCep()) %></td>
                     
                     <td><a href="<%= request.getContextPath() %>/home/app/adm/usuario_form.jsp?id=<%= us.getId() %>">Alterar</a></td>
                     
-                    <td><a href="<%= request.getContextPath() %>/home?task=usuario&action=delete&id=<%= us.getId()%>" onclick="return confirm('Deseja realmente excluir Usuário <%= us.getId() %> -- <%= us.getNome() %>')" >Excluir</a></td>
+                    <td><a href="<%= request.getContextPath() %>/home?task=usuario&action=delete&id=<%= us.getId()%>" onclick="return confirm('Deseja realmente excluir Usuário <%= us.getId() %> -- <%= esc(us.getNome()).replace("'", "\\'") %>')" >Excluir</a></td>
                     
                 </tr>
             <% } %>
