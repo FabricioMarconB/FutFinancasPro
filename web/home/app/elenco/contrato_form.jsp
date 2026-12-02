@@ -47,8 +47,13 @@
             <label for="data_fim">Data de Fim:</label>
             <input type="date" id="data_fim" name="data_fim" value="<%= ( ct != null && ct.getDataFim() != null ) ? ct.getDataFim() : "" %>" required><br/>
             
-            <label for="status">Status Contratual (ATIVO, ENCERRADO, RESCINDIDO ou SUSPENSO):</label>
-            <input type="text" pattern="^(ATIVO|ENCERRADO|RESCINDIDO|SUSPENSO|ativo|encerrado|rescindido|suspenso)$" title="Informe ATIVO, ENCERRADO, RESCINDIDO ou SUSPENSO" id="status" name="status" value="<%= ct != null ? ct.getStatus() : "ATIVO" %>" required><br/>
+           <label for="status">Status Contratual:</label>
+           <select id="status" name="status" class="input-padrao" required>
+                <option value="ATIVO" <%= (ct == null || "ATIVO".equals(ct.getStatus())) ? "selected" : "" %>>Ativo</option>
+                <option value="ENCERRADO" <%= (ct != null && "ENCERRADO".equals(ct.getStatus())) ? "selected" : "" %>>Encerrado</option>
+                <option value="RESCINDIDO" <%= (ct != null && "RESCINDIDO".equals(ct.getStatus())) ? "selected" : "" %>>Rescindido</option>
+                <option value="SUSPENSO" <%= (ct != null && "SUSPENSO".equals(ct.getStatus())) ? "selected" : "" %>>Suspenso</option>
+           </select><br/>
             
             <input type="submit" value="Salvar">
             

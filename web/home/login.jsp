@@ -32,7 +32,7 @@
             <input type="text" pattern="^[1-9][0-9]*$" title="Informe um número inteiro positivo" id="id" name="id" value="<%= id %>" required> <br/>
             
             <label for="senha">Senha:</label>
-            <input type="password" id="senha" name="senha" value="" required><br/>
+            <input type="password" id="senha" name="senha" value=""  required><br/>
             
             <input type="submit" value="Login">
             

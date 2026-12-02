@@ -1,5 +1,10 @@
 package model;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.time.format.DateTimeFormatter;
+
+
 public class Atleta {
 
     private int id;
@@ -54,7 +59,33 @@ public class Atleta {
         if (dataNascimento == null || !dataNascimento.matches("^\\d{4}-\\d{2}-\\d{2}$")) {
             throw new IllegalArgumentException("data de nascimento inválida");
         }
+
+        try {
+            LocalDate data = LocalDate.parse(dataNascimento);
+            LocalDate hoje = LocalDate.now();
+
+            if (data.isAfter(hoje)) {
+                throw new IllegalArgumentException("A data de nascimento não pode ser no futuro.");
+            }
+            
+            if (data.getYear() < 1950) {
+                throw new IllegalArgumentException("Ano de nascimento muito antigo.");
+            }
+
+        } catch (DateTimeParseException e) {
+            throw new IllegalArgumentException("Data de nascimento inválida.");
+        }
+
         this.dataNascimento = dataNascimento;
+    }
+    
+    public String getDataNascimentoFormatada() {
+        if (this.dataNascimento == null || this.dataNascimento.isBlank()) {
+            return "";
+        }
+        
+        String[] partes = this.dataNascimento.split("-");
+        return partes[2] + "/" + partes[1] + "/" + partes[0];
     }
 
     public String getPosicao() {
@@ -73,8 +104,8 @@ public class Atleta {
     }
 
     public void setNumeroCamisa(int numeroCamisa) {
-        if (numeroCamisa < 1 || numeroCamisa > 99) {
-            throw new IllegalArgumentException("número da camisa deve estar entre 1 e 99");
+        if (numeroCamisa < 0 || numeroCamisa > 999) {
+            throw new IllegalArgumentException("número da camisa deve estar entre 0 e 999");
         }
         this.numeroCamisa = numeroCamisa;
     }

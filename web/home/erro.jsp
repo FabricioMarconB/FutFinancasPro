@@ -36,7 +36,6 @@
         <p>Não foi possível concluir a operação solicitada.</p>
         <p><strong>Mensagem:</strong> <%= mensagem.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;") %></p>
         <% if (causa != null) { %>
-            <p><small>Registro gravado.</small></p>
         <% } %>
         <% if (autenticado) { %>
             <button onclick="window.location.href='<%= request.getContextPath() %>/home/app/menu.jsp'">Voltar ao Menu</button>

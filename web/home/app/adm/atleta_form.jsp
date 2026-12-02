@@ -26,7 +26,7 @@
         <form action="<%= request.getContextPath() %>/home?task=atleta&action=<%= action %>" method="post">
             
             <label for="id">Id:</label>
-            <input type="text" pattern="^[1-9][0-9]*$" title="Informe um número inteiro positivo" id="id" name="id" value="<%= at != null ? at.getId() : "" %>" required <%= at != null ? "readonly" : "" %>> <br/>
+            <input type="text" pattern="^[1-9][0-9]*$"  id="id" name="id" value="<%= at != null ? at.getId() : "" %>" required <%= at != null ? "readonly" : "" %>> <br/>
             
             <label for="nome">Nome:</label>
             <input type="text" maxlength="100" id="nome" name="nome" value="<%= at != null ? at.getNome() : "" %>" required><br/>
@@ -40,10 +40,10 @@
             <label for="posicao">Posição:</label>
             <input type="text" maxlength="40" id="posicao" name="posicao" value="<%= at != null ? at.getPosicao() : "" %>" required><br/>
             
-            <label for="numero_camisa">Número da Camisa:</label>
-            <input type="text" pattern="^[1-9][0-9]?$" maxlength="2" title="Informe um número entre 1 e 99" id="numero_camisa" name="numero_camisa" value="<%= at != null ? at.getNumeroCamisa() : "" %>" required><br/>
-            
-            <input type="submit" value="Salvar">
+           <label for="numero_camisa">Número da Camisa:</label>
+           <input type="text" pattern="^(0|[1-9][0-9]{0,2})$" maxlength="3" title="Informe um número entre 0 e 999" id="numero_camisa" name="numero_camisa" value="<%= at != null ? at.getNumeroCamisa() : "" %>" required><br/>
+           
+           <input type="submit" value="Salvar">
             
         </form>
         

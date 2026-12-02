@@ -41,7 +41,7 @@
                     <td><%= at.getId() %></td>
                     <td><%= esc(at.getNome()) %></td>
                     <td><%= esc(at.getCpf()) %></td>
-                    <td><%= esc(at.getDataNascimento()) %></td>
+                    <td><%= esc(at.getDataNascimentoFormatada()) %></td>
                     <td><%= esc(at.getPosicao()) %></td>
                     <td><%= at.getNumeroCamisa() %></td>
                     

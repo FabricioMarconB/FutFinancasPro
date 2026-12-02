@@ -36,10 +36,27 @@
             <input type="text" maxlength="200" id="descricao" name="descricao" value="<%= lf != null ? lf.getDescricao() : "" %>" required><br/>
             
             <label for="tipo">Tipo:</label>
-            <input type="text" pattern="^(RECEITA|DESPESA|receita|despesa)$" title="Informe RECEITA ou DESPESA" id="tipo" name="tipo" value="<%= lf != null ? lf.getTipo() : "RECEITA" %>" required><br/>
+            <select id="tipo" name="tipo" class="input-padrao" required>
+                <option value="RECEITA" <%= (lf == null || "RECEITA".equals(lf.getTipo())) ? "selected" : "" %>>Receita</option>
+                <option value="DESPESA" <%= (lf != null && "DESPESA".equals(lf.getTipo())) ? "selected" : "" %>>Despesa</option>
+            </select><br/>
             
             <label for="categoria">Categoria:</label>
-            <input type="text" maxlength="50" id="categoria" name="categoria" value="<%= lf != null ? lf.getCategoria() : "" %>" required><br/>
+            <select id="categoria" name="categoria" class="input-padrao" required>
+                <option value="Bilheteria" <%= (lf != null && "Bilheteria".equals(lf.getCategoria())) ? "selected" : "" %>>Bilheteria</option>
+                <option value="Sócio Torcedor" <%= (lf != null && "Sócio Torcedor".equals(lf.getCategoria())) ? "selected" : "" %>>Sócio Torcedor</option>
+                <option value="Direitos de Transmissão" <%= (lf != null && "Direitos de Transmissão".equals(lf.getCategoria())) ? "selected" : "" %>>Direitos de Transmissão</option>
+                <option value="Patrocínio" <%= (lf != null && "Patrocínio".equals(lf.getCategoria())) ? "selected" : "" %>>Patrocínio</option>
+                <option value="Venda de Atleta" <%= (lf != null && "Venda de Atleta".equals(lf.getCategoria())) ? "selected" : "" %>>Venda de Atleta</option>
+                <option value="Premiação" <%= (lf != null && "Premiação".equals(lf.getCategoria())) ? "selected" : "" %>>Premiação</option>
+                <option value="Folha Salarial" <%= (lf != null && "Folha Salarial".equals(lf.getCategoria())) ? "selected" : "" %>>Folha Salarial</option>
+                <option value="Compra de Atleta" <%= (lf != null && "Compra de Atleta".equals(lf.getCategoria())) ? "selected" : "" %>>Compra de Atleta</option>
+                <option value="Multa Rescisória" <%= (lf != null && "Multa Rescisória".equals(lf.getCategoria())) ? "selected" : "" %>>Multa Rescisória</option>
+                <option value="Logística e Viagens" <%= (lf != null && "Logística e Viagens".equals(lf.getCategoria())) ? "selected" : "" %>>Logística e Viagens</option>
+                <option value="Manutenção e Operação" <%= (lf != null && "Manutenção e Operação".equals(lf.getCategoria())) ? "selected" : "" %>>Manutenção e Operação</option>
+                <option value="Impostos e Taxas" <%= (lf != null && "Impostos e Taxas".equals(lf.getCategoria())) ? "selected" : "" %>>Impostos e Taxas</option>
+                <option value="Outros" <%= (lf != null && "Outros".equals(lf.getCategoria())) ? "selected" : "" %>>Outros</option>
+            </select><br/>
             
             <label for="valor">Valor:</label>
             <input type="number" min="0.01" step="0.01" placeholder="0.00" id="valor" name="valor" value="<%= lf != null ? String.format(Locale.US, "%.2f", lf.getValor()) : "" %>" required><br/>

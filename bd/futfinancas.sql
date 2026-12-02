@@ -102,8 +102,5 @@ INSERT INTO lancamento_financeiro (id, clube_id, descricao, tipo, categoria, val
     (1, 1, 'Renda bruta de bilheteria jogo campeonato nacional', 'RECEITA', 'Bilheteria', 3250000.00, '2026-05-10'),
     (2, 1, 'Pagamento mensal da folha salarial do elenco profissional', 'DESPESA', 'Folha Salarial', 18500000.00, '2026-05-05');
     
-SELECT * FROM lancamento_financeiro;
-DESCRIBE lancamento_financeiro;
 
-SELECT * FROM clube;
 
